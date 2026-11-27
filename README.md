@@ -5,6 +5,7 @@ This repository contains the code used for the mathematical analysis and numeric
 ## Code files
 
 - `SCFA_structural_identifiability_G.jl`: Structural identifiability analysis under glucose-only observation.
+- `SCFA_structural_identifiability_G_fixed_scales.jl`: Structural identifiability analysis with three scale parameters fixed at their baseline values.
 - `SCFA_parameter_fitting.py`: Subject-specific parameter estimation using longitudinal glucose data from 11 subjects.
 - `SCFA_PRCC.py`: Global sensitivity analysis using partial rank correlation coefficients.
 - `SCFA_bifurcation.py`: Numerical bifurcation analysis with respect to SCFA supply.
