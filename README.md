@@ -13,7 +13,7 @@ This repository contains the code used for the mathematical analysis and numeric
 
 ## Data
 
-The longitudinal glucose data used for parameter estimation are provided in the associated manuscript and included in the corresponding code.
+The longitudinal glucose measurements used for subject-specific parameter estimation are provided in `Data.csv`. The file contains the measurement times and glucose concentrations for the 11 subjects analyzed in this study.
 
 ## Requirements
 
