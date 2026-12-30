@@ -140,7 +140,7 @@ def draw_figure(filename, heading, key, description, color, trajectories,
                 for stage in THRESHOLDS for k in ('Control',key))+7.)/25.)*25.)
     fig,axs = plt.subplots(1,2,figsize=(17.8,6.2),sharex=True,sharey=True)
 
-    for ax,(stage,threshold) in zip(axs,THRESHOLDS.items()):
+    for ax,(stage,threshold),panel in zip(axs,THRESHOLDS.items(),('(a)','(b)')):
         trigger = crossing[stage]
         ax.set_facecolor('white')
         ax.set_axisbelow(True)
@@ -178,6 +178,10 @@ def draw_figure(filename, heading, key, description, color, trajectories,
         ax.set_ylabel(r'Glucose $G$ (mg/dL)',fontsize=24,labelpad=10)
         ax.set_xticks(np.arange(0,cutoff-FIRST_AGE+.01,
                     5. if cutoff-FIRST_AGE<=52. else 10.))
+
+        # Panel label centred below the x-axis label.
+        ax.text(.5,-.20,panel,transform=ax.transAxes,
+                ha='center',va='top',fontsize=24)
 
         handles = [
             Line2D([0],[0],color=RED,lw=2.9,ls='-',label='Baseline'),
@@ -310,4 +314,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
