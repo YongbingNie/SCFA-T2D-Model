@@ -14,14 +14,14 @@ from matplotlib import font_manager
 # ------------------------- Experiment settings -------------------------
 N_SAMPLES = 2000
 N_BOOTSTRAP = 400
-RELATIVE_RANGE = 0.20                 # baseline ±20%
+RELATIVE_RANGE = 0.20                # baseline ±20%
 SEED = 20261115
 T_END_DAYS = 30.0 * 365.25
 OUT_NAME = 'Figure_PRCC_G_beta_30yr'
 
 PARAM_NAMES = (
     'Gmeal', 'PS', 'alphaS', 'etaS', 'gammaS',
-    'rhoS', 'SI0', 'di', 'Ghep', 'kS', 'cG'
+    'rhoS', 'SI0', 'di', 'Ghep', 'kS', 'cG', 'd0'
 )
 
 PARAM_LABELS = (
@@ -35,7 +35,8 @@ PARAM_LABELS = (
     r'$d_i$',
     r'$G_{\mathrm{hep}}$',
     r'$k_S$',
-    r'$c_G$'
+    r'$c_G$',
+    r'$d_0$'
 )
 OUTPUT_LABELS = ('', '')
 
@@ -49,7 +50,7 @@ GMEAL0, PS0, G0 = 1310.0, 2330.0, 90.0
 
 # Parameter order corresponds to PARAM_NAMES.
 BASELINE = np.array([GMEAL0, PS0, ALPHAS, ETAS, GAMMA_S,
-                     RHO, SI0, DI, GHEP, SK, CG], dtype=float)
+                     RHO, SI0, DI, GHEP, SK, CG, D0], dtype=float)
 
 
 def initial_state():
@@ -68,10 +69,10 @@ def initial_state():
 def rhs(t, x, p):
     """Four-dimensional SCFA–T2D ODE from the original fitting code."""
     g, i, beta, s = x
-    meal, ps, alpha_s, eta_s, gamma_s, rho_s, si0, di, ghep, ks, cg = p
+    meal, ps, alpha_s, eta_s, gamma_s, rho_s, si0, di, ghep, ks, cg, d0 = p
     si = si0 * (1.0 + eta_s * s / (KS+s))
     sec = SIGMA_G*g*g/(AG+g*g) * (1.0+gamma_s*s/(KGLP+s))
-    beta_growth = A/(1.0 + ((g-GC)/W)**4) - D0 + rho_s*s/(KB+s)
+    beta_growth = A/(1.0+ ((g-GC)/W)**4) - d0 + rho_s*s/(KB+s)
     return [meal+GREN+ghep/((1.0+alpha_s*s)*(1.0+KI*i)) - SG*g-si*i*g,
             sec*beta-di*i,
             beta_growth*beta,
@@ -96,7 +97,7 @@ def simulate(p, y0):
 def bootstrap_prcc(X, Y):
     """Bootstrap the partial rank correlations for the two outputs.
 
-    X: (n, 11), Y: (n, 2); result: (2, n_bootstrap, 11).
+    X: (n, 12), Y: (n, 2); result: (2, n_bootstrap, 12).
     """
     n, k = X.shape
     out = np.full((2, N_BOOTSTRAP, k), np.nan)
