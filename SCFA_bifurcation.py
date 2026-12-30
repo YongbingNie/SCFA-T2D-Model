@@ -157,7 +157,7 @@ def draw(ax, w, xlim, df, bdf, fold_points, contact_points, panel):
     ax.set_ylim(5, 220)
     ax.set_xticks(xticks)
     ax.set_yticks(np.arange(20, 221, 40))
-    ax.set_xlabel(r'$P_S$', fontsize=20, labelpad=8)
+    ax.set_xlabel(r'$P_S$ ($\mu$mol/day)', fontsize=20, labelpad=8)
     ax.text(.5, -.23, rf'({panel})  $w={w:g}$', transform=ax.transAxes,
             ha='center', va='top', fontsize=19, color='#24272A')
     ax.set_axisbelow(True)
@@ -191,7 +191,7 @@ def main():
     for j,(w,xlim) in enumerate(CASES):
         positive,boundary_curve,fold_points,contact_points=compute_case(w,xlim)
         draw(axes[j],w,xlim,positive,boundary_curve,fold_points,contact_points,'abc'[j])
-    axes[0].set_ylabel(r'$G$',fontsize=20,labelpad=13)
+    axes[0].set_ylabel(r'$G$ (mg/dL)', fontsize=20, labelpad=13)
     fig.subplots_adjust(left=.083,right=.981,top=.955,bottom=.25,wspace=.18)
     for extension,kw in [('.eps',{'dpi':1200}),('.pdf',{}),('.svg',{})]:
         fig.savefig(OUT/('SCFA_bifurcation'+extension),
